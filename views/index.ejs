@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>To-Do Manager</h1>
+  <a href="/add" class="btn">+ Add Task</a>
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li class="<%= task.completed ? 'done' : '' %>">
+        <strong><%= task.title %></strong>
+        <% if (task.dueDate) { %> - Due: <%= task.dueDate %> <% } %>
+        <% if (!task.completed) { %>
+          <form method="POST" action="/complete/<%= task._id %>"><button>Complete</button></form>
+        <% } %>
+        <form method="POST" action="/delete/<%= task._id %>"><button>Delete</button></form>
+        <a href="/edit/<%= task._id %>">Edit</a>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
